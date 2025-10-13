@@ -15,7 +15,7 @@ if (process.env.NODE_ENV !== "PRODUCTION") {
 }
 
 //connect DB
-connectDatabase();
+//connectDatabase();
 //CLOUDINARY---------
 // Cloudinary setup
 cloudinary.config({
@@ -23,18 +23,10 @@ cloudinary.config({
   api_key: process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
-///////
-const server = app.listen(process.env.PORT, () => {
-  console.log("//////////////////////////////////////////");
-  console.log(`SERVER running on port ${process.env.PORT}`);
-});
-
-//Handle promise rejection
-process.on("unhandledRejection", (err) => {
-  console.log(`Shutting down the system for handling ${process.env.PORT}`);
-  console.log("Shutting down the system for handling Promise rejection");
-
-  server.close(() => {
-    process.exit(1);
+//////////////////////
+connectDatabase().then(() => {
+  // Start server only after DB connection
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
   });
 });
