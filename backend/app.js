@@ -1,0 +1,51 @@
+const express = require("express");
+const ErrorHandler = require("./middleware/error");
+const app = express();
+const cookieParser = require("cookie-parser");
+const bodyParser = require("body-parser");
+const cors = require("cors");
+
+app.use(express.json());
+app.use(cookieParser());
+app.use(
+  cors({
+    origin: "http://localhost:3000", // ✅ Frontend origin
+    credentials: true, // ✅ Allow cookies & auth headers
+  })
+);
+
+app.use("/uploads", express.static("uploads"));
+app.use(bodyParser.urlencoded({ extended: true }));
+
+//config
+if (process.env.NODE_ENV !== "PRODUCTION") {
+  require("dotenv").config();
+}
+
+const user = require("./controller/user");
+const shop = require("./controller/shop");
+const withdraw = require("./controller/withdraw");
+const product = require("./controller/product");
+const event = require("./controller/event");
+const coupon = require("./controller/couponCode");
+const payment = require("./controller/payment");
+const order = require("./controller/order");
+const conversation = require("./controller/conversation");
+const message = require("./controller/message");
+
+const { upload } = require("./multer");
+app.use("/api/v2/user", user);
+app.use("/api/v2/shop", shop);
+app.use("/api/v2/withdraw", withdraw);
+app.use("/api/v2/product", product);
+app.use("/api/v2/event", event);
+app.use("/api/v2/coupon", coupon);
+app.use("/api/v2/payment", payment);
+app.use("/api/v2/order", order);
+app.use("/api/v2/conversation", conversation);
+app.use("/api/v2/message", message);
+
+//ERRORHANDLING
+app.use(ErrorHandler);
+
+module.exports = app;
