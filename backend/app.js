@@ -5,11 +5,12 @@ const cookieParser = require("cookie-parser");
 const bodyParser = require("body-parser");
 const cors = require("cors");
 
+////////////////////////////////////
 app.use(express.json());
 app.use(cookieParser());
 app.use(
   cors({
-    origin: "http://localhost:3000", // ✅ Frontend origin
+    origin: "https://multivenderecomerce.vercel.app", // ✅ Frontend origin
     credentials: true, // ✅ Allow cookies & auth headers
   })
 );
@@ -17,11 +18,13 @@ app.use(
 app.use("/uploads", express.static("uploads"));
 app.use(bodyParser.urlencoded({ extended: true }));
 
+/////////////////////////////////////////
 //config
 if (process.env.NODE_ENV !== "PRODUCTION") {
   require("dotenv").config();
 }
 
+///IMPORT ROUTES
 const user = require("./controller/user");
 const shop = require("./controller/shop");
 const withdraw = require("./controller/withdraw");
@@ -45,7 +48,9 @@ app.use("/api/v2/order", order);
 app.use("/api/v2/conversation", conversation);
 app.use("/api/v2/message", message);
 
+/////////////////////////////////////////////
 //ERRORHANDLING
 app.use(ErrorHandler);
 
+///////
 module.exports = app;
