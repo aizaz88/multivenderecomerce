@@ -9,7 +9,7 @@ import { Link } from "react-router-dom";
 import { BiMessageSquareDetail } from "react-icons/bi";
 import { HiOutlineReceiptRefund } from "react-icons/hi";
 
-const DashboardSideBar = ({ active, setActive }) => {
+const DashboardSideBar = ({ active }) => {
   const items = [
     {
       id: 1,
@@ -85,7 +85,7 @@ const DashboardSideBar = ({ active, setActive }) => {
         <Link
           key={id}
           to={path}
-          onClick={() => setActive(id)}
+          // onClick={() => setActive(id)}
           className="cursor-pointer flex items-center w-full mb-6"
         >
           <div className={`${active === id ? "text-red-500" : "text-[#555]"}`}>

@@ -38,16 +38,17 @@ router.post(
       // Upload images to Cloudinary
       const images = [];
       for (const file of req.files) {
-        const result = await cloudinary.v2.uploader.upload(file.path, {
+        const base64String = file.buffer.toString("base64");
+        const dataURI = `data:${file.mimetype};base64,${base64String}`;
+
+        // Upload new avatar
+        const result = await cloudinary.uploader.upload(dataURI, {
           folder: "events",
         });
         images.push({
           public_id: result.public_id,
           url: result.secure_url,
         });
-
-        // Remove temp file
-        fs.unlinkSync(file.path);
       }
 
       // Create event data

@@ -18,8 +18,12 @@ router.post(
 
       // Upload image to Cloudinary if provided
       if (req.file) {
-        const result = await cloudinary.uploader.upload(req.file.path, {
-          folder: "chat_images",
+        const base64String = req.file.buffer.toString("base64");
+        const dataURI = `data:${req.file.mimetype};base64,${base64String}`;
+
+        // Upload new avatar
+        const result = await cloudinary.uploader.upload(dataURI, {
+          folder: "message",
         });
         imageUrl = result.secure_url;
       }

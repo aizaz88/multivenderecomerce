@@ -27,7 +27,11 @@ router.post(
       // ✅ Upload images to Cloudinary
       const uploadedImages = await Promise.all(
         files.map(async (file) => {
-          const result = await cloudinary.uploader.upload(file.path, {
+          const base64String = file.buffer.toString("base64");
+          const dataURI = `data:${file.mimetype};base64,${base64String}`;
+
+          // Upload new avatar
+          const result = await cloudinary.uploader.upload(dataURI, {
             folder: "products",
           });
           return {

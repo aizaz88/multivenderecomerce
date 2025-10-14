@@ -29,11 +29,13 @@ router.post("/create-user", upload.single("file"), async (req, res, next) => {
       return next(new ErrorHandler("Avatar image is required", 400));
     }
 
-    // Upload avatar to Cloudinary
-    const myCloud = await cloudinary.uploader.upload(req.file.path, {
-      folder: "avatars",
-    });
+    const base64String = req.file.buffer.toString("base64");
+    const dataURI = `data:${req.file.mimetype};base64,${base64String}`;
 
+    // Upload new avatar
+    const myCloud = await cloudinary.uploader.upload(dataURI, {
+      folder: "user_avatars",
+    });
     const user = {
       name,
       email,
@@ -43,11 +45,6 @@ router.post("/create-user", upload.single("file"), async (req, res, next) => {
         url: myCloud.secure_url,
       },
     };
-
-    // Delete local file (optional cleanup)
-    fs.unlink(req.file.path, (err) => {
-      if (err) console.error("Local file not deleted:", err);
-    });
 
     // Generate Activation Token
     const activationToken = createActivationToken(user);
@@ -237,7 +234,7 @@ router.put(
       }
 
       // Upload new avatar
-      const result = await cloudinary.uploader.upload(req.file.path, {
+      const result = await cloudinary.uploader.upload(req.file, {
         folder: "user_avatars",
       });
 

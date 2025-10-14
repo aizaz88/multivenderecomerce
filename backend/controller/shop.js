@@ -18,13 +18,15 @@ router.post("/create-shop", upload.single("file"), async (req, res, next) => {
 
     const sellerEmail = await Shop.findOne({ email });
     if (sellerEmail) {
-      if (req.file?.path) await cloudinary.uploader.destroy(req.file.filename);
       return next(new ErrorHandler("Shop already exists", 400));
     }
 
-    // ✅ Upload avatar to Cloudinary
-    const result = await cloudinary.uploader.upload(req.file.path, {
-      folder: "shops",
+    const base64String = req.file.buffer.toString("base64");
+    const dataURI = `data:${req.file.mimetype};base64,${base64String}`;
+
+    // Upload new avatar
+    const result = await cloudinary.uploader.upload(dataURI, {
+      folder: "shop_avatars",
     });
 
     const shopData = {
@@ -189,8 +191,12 @@ router.put(
       }
 
       // Upload new avatar
-      const result = await cloudinary.uploader.upload(req.file.path, {
-        folder: "shops",
+      const base64String = req.file.buffer.toString("base64");
+      const dataURI = `data:${req.file.mimetype};base64,${base64String}`;
+
+      // Upload new avatar
+      const result = await cloudinary.uploader.upload(dataURI, {
+        folder: "user_avatars",
       });
 
       shop.avatar = {
