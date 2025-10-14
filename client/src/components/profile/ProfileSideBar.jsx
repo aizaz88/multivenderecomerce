@@ -22,7 +22,7 @@ const ProfileSideBar = ({ active, setActive }) => {
 
   const logoutHandler = () => {
     axios
-      .post(`${server}/user/logout`, { withCredentials: true })
+      .post(`${server}/user/logout`, {}, { withCredentials: true })
       .then((res) => {
         toast.success(res.data.message);
         dispatch({
