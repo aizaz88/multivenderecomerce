@@ -2,6 +2,9 @@ import { createReducer } from "@reduxjs/toolkit";
 
 const initialState = {
   isLoading: true,
+  isSeller: false,
+  seller: null,
+  sellers: [],
 };
 
 export const sellerReducer = createReducer(initialState, (builder) => {
