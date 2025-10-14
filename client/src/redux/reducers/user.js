@@ -1,8 +1,11 @@
 import { createReducer } from "@reduxjs/toolkit";
 
 const initialState = {
+  loadig: true,
   isAuthenticated: false,
   users: [],
+  user: null,
+  error: null,
 };
 
 export const userReducer = createReducer(initialState, (builder) => {
@@ -78,7 +81,7 @@ export const userReducer = createReducer(initialState, (builder) => {
     })
     .addCase("logoutUserSuccess", (state) => {
       state.usersLoading = false;
-      state.users = []; // ✅ users will now be an array
+      state.user = []; // ✅ users will now be an array
     })
     .addCase("logoutUserFail", (state, action) => {
       state.usersLoading = false;
