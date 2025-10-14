@@ -166,7 +166,7 @@ router.get(
 // ============================= //
 //           LOGOUT              //
 // ============================= //
-router.get(
+router.post(
   "/logout",
   isAuthenticated,
   catchAsyncErrors(async (req, res, next) => {

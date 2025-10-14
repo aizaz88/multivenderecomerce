@@ -22,13 +22,13 @@ const ProfileSideBar = ({ active, setActive }) => {
 
   const logoutHandler = () => {
     axios
-      .get(`${server}/user/logout`, { withCredentials: true })
+      .post(`${server}/user/logout`, { withCredentials: true })
       .then((res) => {
         toast.success(res.data.message);
         dispatch({
           type: "logoutUserSuccess",
         });
-        window.location.reload(true);
+
         navigate("/login");
       })
       .catch((error) => {
