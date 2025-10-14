@@ -171,9 +171,11 @@ router.get(
   isAuthenticated,
   catchAsyncErrors(async (req, res, next) => {
     try {
-      res.cookie("token", null, {
-        expires: new Date(Date.now()),
+      res.clearCookie("token", {
         httpOnly: true,
+        path: "/",
+        sameSite: "none",
+        secure: true,
       });
 
       res.status(200).json({
