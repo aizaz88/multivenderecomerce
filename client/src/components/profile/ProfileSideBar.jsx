@@ -12,17 +12,22 @@ import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { server } from "../../server";
 import axios from "axios";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 const ProfileSideBar = ({ active, setActive }) => {
   const { user } = useSelector((state) => state.user);
   const navigate = useNavigate();
+
+  const dispatch = useDispatch();
 
   const logoutHandler = () => {
     axios
       .get(`${server}/user/logout`, { withCredentials: true })
       .then((res) => {
         toast.success(res.data.message);
+        dispatch({
+          type: "logoutUserSuccess",
+        });
         window.location.reload(true);
         navigate("/login");
       })

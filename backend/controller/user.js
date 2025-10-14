@@ -48,7 +48,7 @@ router.post("/create-user", upload.single("file"), async (req, res, next) => {
 
     // Generate Activation Token
     const activationToken = createActivationToken(user);
-    const activationUrl = `http://localhost:3000/activation/${activationToken}`;
+    const activationUrl = `https://multivenderecomerce.vercel.app/activation/${activationToken}`;
 
     try {
       await sendMail({

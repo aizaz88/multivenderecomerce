@@ -44,7 +44,7 @@ router.post("/create-shop", upload.single("file"), async (req, res, next) => {
 
     // ✅ Generate activation token
     const activationToken = createActivationToken(shopData);
-    const activationUrl = `http://localhost:3000/seller/activation/${activationToken}`;
+    const activationUrl = `https://multivenderecomerce.vercel.app/seller/activation/${activationToken}`;
 
     await sendMail({
       email: shopData.email,
@@ -148,12 +148,14 @@ router.get(
 // ✅ Logout seller
 router.get(
   "/logout",
-  isAuthenticated,
+  isSeller,
   catchAsyncErrors(async (req, res, next) => {
     try {
       res.cookie("seller_token", null, {
         expires: new Date(Date.now()),
         httpOnly: true,
+        path: "/",
+        secure: true,
       });
       res.status(200).json({ success: true, message: "Logout successful!" });
     } catch (error) {

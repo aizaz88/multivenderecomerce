@@ -34,6 +34,12 @@ export const sellerReducer = createReducer(initialState, (builder) => {
       state.error = action.payload;
     })
 
+    .addCase("logoutSeller", (state) => {
+      state.isLoading = false;
+      state.isSeller = false;
+      state.seller = null;
+    })
+
     // Clear errors
     .addCase("clearErrors", (state) => {
       state.error = null;
