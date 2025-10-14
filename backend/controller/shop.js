@@ -151,7 +151,7 @@ router.get(
   isSeller,
   catchAsyncErrors(async (req, res, next) => {
     try {
-      res.clearcookie("seller_token", {
+      res.clearCookie("seller_token", {
         httpOnly: true,
         path: "/",
         sameSite: "none",
