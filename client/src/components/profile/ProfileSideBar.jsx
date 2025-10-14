@@ -28,7 +28,7 @@ const ProfileSideBar = ({ active, setActive }) => {
         dispatch({
           type: "logoutUserSuccess",
         });
-
+        window.location.reload();
         navigate("/login");
       })
       .catch((error) => {
