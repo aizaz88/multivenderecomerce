@@ -154,7 +154,7 @@ router.get(
       res.cookie("seller_token", null, {
         expires: new Date(Date.now()),
         httpOnly: true,
-        path: "/",
+        sameSite: "none",
         secure: true,
       });
       res.status(200).json({ success: true, message: "Logout successful!" });
