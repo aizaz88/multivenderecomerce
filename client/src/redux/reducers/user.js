@@ -82,6 +82,7 @@ export const userReducer = createReducer(initialState, (builder) => {
     .addCase("logoutUserSuccess", (state) => {
       state.usersLoading = false;
       state.user = null; // ✅ users will now be an array
+      state.isAuthenticated = false;
     })
     .addCase("logoutUserFail", (state, action) => {
       state.usersLoading = false;
